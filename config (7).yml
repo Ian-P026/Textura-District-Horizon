@@ -1,0 +1,3250 @@
+# ********************************************** #
+#                                                #
+#     -- Mythical Races Configuration File --    #
+#           -- Version 1.4.0 --                  #
+#                                                #
+# ********************************************** #
+# Attributes are as follows
+# GENERIC_MAX_HEALTH
+# GENERIC_KNOCKBACK_RESISTANCE
+# GENERIC_MOVEMENT_SPEED
+# GENERIC_ATTACK_DAMAGE
+# GENERIC_ATTACK_SPEED
+# GENERIC_ARMOR
+# GENERIC_ARMOR_TOUGHNESS
+# GENERIC_LUCK
+
+# Potion affects are as follows
+# SPEED
+# SLOW
+# FAST_DIGGING
+# SLOW_DIGGING
+# INCREASE_DAMAGE
+# HEAL
+# HARM
+# JUMP
+# CONFUSION
+# REGENERATION
+# DAMAGE_RESISTANCE
+# FIRE_RESISTANCE
+# WATER_BREATHING
+# INVISIBILITY
+# BLINDNESS
+# NIGHT_VISION
+# HUNGER
+# WEAKNESS
+# POISON
+# WITHER
+# HEALTH_BOOST
+# ABSORPTION
+# SATURATION
+# GLOWING
+# LEVITATION
+# LUCK
+# UNLUCK
+# SLOW_FALLING
+# CONDUIT_POWER
+# DOLPHINS_GRACE
+# BAD_OMEN
+# HERO_OF_THE_VILLAGE
+
+
+# You want to add your own race?
+# 
+#    raceName:
+#     displayName: 'DisplayNameOfRace'
+#     material: 'MaterialToUseForGUI'
+#     guiPage: 1 # the page number of the GUI which it should be displayed at
+#     isSubRace: false # is a subrace
+#     subRaceType: '' # type of sub race this race belons to (only if isSubRace is set to true)
+#     treeSlot: 4 # /races tree slot this race is in
+#     levelRequire: 0 # the race level required to pick this race
+#     slot: 11 # the slot the material should be
+#     lvlType: 'RUNNING' # this means how should the race level up - read through all of the top comments to figure out what can go here
+#     maxLevel: 100 # max level this race can be, note do NOT set this below a sub races required level
+#     gainXP: 2 # gain x amount of Xp each time a certain event happens for lvlType
+#     xpPerLevel: 24 # How much XP is needed times the level itself to reach the next level
+#     lore:
+#         - '&4----- &cRace Name Race &4-----'
+#         - '&cDesciptiond and stuff'
+#         - ' '
+#         - '&5----- Day Time Passive Effects -----'
+#         - 'Day time effects and stuff'
+#         - '&5----- Night Time Passive Effects -----'
+#         - 'Night time effects and stuff'
+#     dayPassivePotionEffects: # Only put 'null' if the area is not going to be used
+#         - 'null'
+#     dayPassivePotionEffectsBase:
+#         - 'null'
+#     dayRaceDataPotion: # explained below
+#         - 'null'
+#     dayPassiveGenericAttributes: # ALWAYS LEAVE THIS ATTRIBUTE IN, this is normal speed, if you change it then you get a very fast player or slow
+#         - 'GENERIC_MOVEMENT_SPEED'
+#     dayPassiveGenericAttributesBase:
+#         - 0.1
+#     dayRacePassiveAttributesLevel: what this means is gain X amount of ATTRIBUTE PER LEVEL added onto the BASE Base, if 0.0 then ignore any sort of increasing X per level, max level is at the bottom of the config
+#         - 0.0
+#     dayRaceDataAttribute: # explained below
+#         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+#     nightPassivePotionEffects:
+#         - 'null'
+#     nightPassivePotionEffectsBase:
+#         - 'null'
+#     nightRaceDataPotion: # explained below
+#         - 'null'
+#     nightPassiveGenericAttributes:
+#         - 'GENERIC_MOVEMENT_SPEED'
+#     nightPassiveGenericAttributesBase:
+#         - 0.1
+#     nightRacePassiveAttributesLevel:
+#         - 0.0
+#     nightRaceDataAttribute: # explained below
+#         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+#     executeCommandUponSwitching: # execute a CONSOLE command upon switching to another race, to use a playername it is {player} 
+#         - 'null'
+
+
+# the DATA lists work as such
+# 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+# First argument is BIOMES, ALL meaning ALL biomes, a biome name can be used within that first argument
+# Second argument is Y, this always has to be Y - this indicates players Y axis
+# Third argument is if players Y axis is greater than or equal to NUMBER
+# fourth argument is the number that is related to the third argument
+# fifth argument is what the amplifier should now be if the player isn't in the designated area -1 to remove POTION effects, attribute has to be set to another number for it as you cannot "remove" a attribute
+# sixth argument is when to apply the effects if a certain block is nearby - types are [ALL, ABOVE, MID, BELOW, AROUND] you cannot use multiple for this argument, only one of these
+# seventh argument is what blocks are nearby to apply the desired effect
+# eigth argument is if a storm is occuring in the world then apply effect, types are [TRUE, FALSE, ALL]
+# ninth argument is the 'world' the player is in, types are, [ALL, your worlds] can be seperated using a space'
+
+# An example of what it "could" look like is as follows 'SAVANNA,ANOTHERBIOME Y > -100 -1 ALL STONE,ANOTHERBLOCK ALL world,ANOTHERWORLD' - this means if you are walking on the STONE block in savanna and in all types of weather and in world 'world', then apply the effect
+
+# commas seperate different blocks
+
+# Remember that amplifiers are -1 than what you want, for example if you want LUCK 1, then you would have to put 0 and not 1 under the amplifier
+# So to add a attribute, just add one of the attributes to "day" or "night" that has attributes in it
+# the base for the attributes is below the spot you put it in
+# for example, if you put GENERIC_MAX_HEALTH
+# then the number that applies to generic max health is the exact same spot in the base for it
+# you can look at examples below
+
+# https://youtu.be/Kb7Jn-EHj00 <--- tutorial - this is a tutorial on how to use the plugin, it is a long video that explains it in-depth (sort of)
+# Second tutorial -> https://www.youtube.com/watch?v=blx4iUlyqMI
+# well theres also a third tutorial but thats down in the comments of the second tutorial (gotta love how long these tutorials, but trust its worth it!)
+# Well best of luck user!
+# If you are having trouble adding a race/editing/removing a race, join the support discord server, and ping a guy called Korbsti (which is me), or add his username directly: Korbsti#0001
+# https://discord.gg/GK3rmrze2Q <--- Support discord server if you require help
+
+# use UUIDs to store player data
+# if false then store by player names
+
+# Types of 'lvlType' are as follows
+# HUNTING, RUNNING, HARVESTING, BUILDER, FISHING, EXCAVATION, MINER, WOODCUTTER, TANKER, SWIMMING, FLYING, DIGGER, ARCHER
+# NOTE it is very important that you note that for the races , excavation, building, hunting and harvesting that xp GAIN can be very fast, so make sure to put xpPerLevel to a high number to make it more fair
+
+# Some useful links when creating complicated races
+# > https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/Biome.html
+# > https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html
+
+
+# NOW for some special data types, below will be some examples
+# 'ALL Y > -1000 -1 VAMPIRE VAMPIRE ALL ALL' - this means apply effect if all blocks above the player to sky limit isnt a solid block
+# 'ALL Y > -1000 -1 CUSTOM[num] [INSERT BLOCKS HERE] ALL ALL' - CUSTOM means, in X radius of blocks next to it, it can be CUSTOM10 or CUSTOM1 or even CUSTOM100 if you hate your server, replace [num] to search for a radius
+# 'ALL Y > -1000 -1 LIGHTA[num] LIGHT ALL ALL' - this means apply effect if the light level is greater than the [num] next to it, example would be LIGHT6, now the limits are [0 - 14] in terms of levels
+# 'ALL Y > -1000 -1 LIGHTB[num] LIGHT ALL ALL' - this means apply effect if the light level is lower than the [num] next to it, example would be LIGHT6, now the limits are [0 - 14] in terms of levels
+
+
+
+other:
+
+   # Store data by UUID, if false store data by player names
+   dataByUUID: true
+
+
+   # Cooldown timer, is in MINUTES, NEVER PUT THIS NUMBER INTO NEGATIVES AND DO NOT TURN THIS NUMBER INTO A DECIMAL AND DO NOT DELETE THE " " MARKS
+   cooldown: "1440"
+   
+   # default race upon joining
+   defaultRace: Human
+   
+   # Force the player to choose a race inside the GUI when the first join the server
+   forceRace: false
+   
+   # When night time starts in ticks
+   nightStart: 12610
+   
+   # When day time starts in ticks
+   nightEnd: 23041
+   
+   # If you are looking for "day" its just the numbers thats not inbetween night and nightTwo
+   
+   # Every X amount of ticks, loop through the server and see if the player has any potion effects that they should have
+   # if they dont have it then add potion effects of race to the player
+   timerCheckingPotionEffects: 100
+   
+   # Gui display name
+   guiName: 'Choosing Race'
+   
+   # Gui head player display name
+   guiPlayerDisplay: 'You'
+   
+   # Gui slot number for player head
+   guiPlayerDisplayNumber: 4
+   
+   # Amount of slots the GUI has, max is 54
+   guiSlots: 54
+   
+   # Item for forwardClick
+   forwardClickItem: 'PAPER'
+   
+   # When this slot is clicked, open up next GUI list
+   forwardClick: 53
+   
+   # Next page 
+   forwardClickDisplay: 'Next page'
+   
+   # Lore hovering over the player head
+   guiPlayerLore:
+      - 'Race: {race}'
+   
+   treeNonSlots: 'BLACK_STAINED_GLASS_PANE'
+   
+   treeName: 'Your race tree'
+   
+   # Check if there is an update for the plugin
+   checkUpdates: true
+   
+   
+races:
+   Human:
+      displayName: '&f&lHUMANO'
+      material: 'IRON_SWORD'
+      guiPage: 1
+      isSubRace: false
+      subRaceType: ''
+      treeSlot: 4
+      levelRequire: 0
+      slot: 10
+      lvlType: 'HUNTING'
+      maxLevel: 100
+      gainXP: 2
+      xpPerLevel: 50
+      lore:
+          - '&f----- &7Humano (Mercenário) &f-----'
+          - '&eSem magia ou poderes sobrenaturais.'
+          - '&eSobrevive com versatilidade, astúcia e aço.'
+          - ' '
+          - '&5----- Efeitos Passivos -----'
+          - '&5Vida máxima: 13 Corações (26 HP)'
+          - '&5+10% Velocidade & +4 Armadura'
+          - '&5Escala Vida, Dano e Sorte por nível'
+          - '&5Noite: Visão Noturna'
+      dayPassivePotionEffects: []
+      dayPassivePotionEffectsBase: []
+      dayRaceDataPotion: []
+      dayPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_LUCK'
+      dayPassiveGenericAttributesBase:
+          - 0.11
+          - 26.0
+          - 4.0
+          - 1.0
+          - 1.0
+      dayRacePassiveAttributesLevel:
+          - 0.0
+          - 0.08
+          - 0.02
+          - 0.03
+          - 0.05
+      dayRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassivePotionEffects:
+          - 'NIGHT_VISION'
+      nightPassivePotionEffectsBase:
+          - 0
+      nightRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_LUCK'
+      nightPassiveGenericAttributesBase:
+          - 0.11
+          - 26.0
+          - 4.0
+          - 1.0
+          - 1.0
+      nightRacePassiveAttributesLevel:
+          - 0.0
+          - 0.08
+          - 0.02
+          - 0.03
+          - 0.05
+      nightRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      executeCommandUponSwitching:
+          - 'null'
+   God:
+      displayName: '&6&l&k|||&r &f&lRECEPTÁCULO DIVINO&6&l&k |||'
+      material: 'NETHER_STAR'
+      guiPage: 1
+      isSubRace: false
+      subRaceType: ''
+      treeSlot: 4
+      levelRequire: 0
+      slot: 11
+      lvlType: 'HUNTING'
+      maxLevel: 300
+      gainXP: 2
+      xpPerLevel: 55
+      lore:
+          - '&6----- &f&lReceptáculo Divino &6-----'
+          - '&eUm mortal escolhido para portar uma fração'
+          - '&edo poder absoluto de uma Divindade.'
+          - ' '
+          - '&6----- Poder Divino Permanente -----'
+          - '&a28 a 52 HP | +4 a +16 Dano | +6 a +15 Armadura'
+          - '&aRegeneração II, Força I, Velocidade I & Queda Suave'
+          - '&a40% de Resistência a Repulsão'
+          - '&bNoite: Ganha Visão Noturna permanente'
+      dayPassivePotionEffects:
+          - 'REGENERATION'
+          - 'INCREASE_DAMAGE'
+          - 'SPEED'
+          - 'SLOW_FALLING'
+          - 'NIGHT_VISION'
+      dayPassivePotionEffectsBase:
+          - 1
+          - 0
+          - 0
+          - 0
+          - 0
+      dayRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      dayPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_KNOCKBACK_RESISTANCE'
+      dayPassiveGenericAttributesBase:
+          - 0.115
+          - 28.0
+          - 4.0
+          - 6.0
+          - 0.4
+      dayRacePassiveAttributesLevel:
+          - 0.0001
+          - 0.08
+          - 0.04
+          - 0.03
+          - 0.0
+      dayRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassivePotionEffects:
+          - 'REGENERATION'
+          - 'INCREASE_DAMAGE'
+          - 'SPEED'
+          - 'NIGHT_VISION'
+          - 'SLOW_FALLING'
+      nightPassivePotionEffectsBase:
+          - 1
+          - 0
+          - 0
+          - 0
+          - 0
+      nightRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_KNOCKBACK_RESISTANCE'
+      nightPassiveGenericAttributesBase:
+          - 0.115
+          - 28.0
+          - 4.0
+          - 6.0
+          - 0.4
+      nightRacePassiveAttributesLevel:
+          - 0.0001
+          - 0.08
+          - 0.04
+          - 0.03
+          - 0.0
+      nightRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      executeCommandUponSwitching:
+          - 'null'
+   DracoVampiro:
+      displayName: '&c&lDRACO-VAMPIRO'
+      material: 'DRAGON_HEAD'
+      guiPage: 1
+      isSubRace: false
+      subRaceType: ''
+      treeSlot: 6
+      levelRequire: 0
+      slot: 12
+      lvlType: 'RUNNING'
+      maxLevel: 100
+      gainXP: 2
+      xpPerLevel: 40
+      lore:
+          - '&4----- Draco-Vampiro -----'
+          - '&7Híbrido lendário gerado do sangue'
+          - '&7ancestral de dragões e da maldição noturna.'
+          - ' '
+          - '&c----- Bônus por Nível -----'
+          - '&7+0.08 Vida | +0.03 Dano | +0.04 Armadura por Nível'
+          - '&cResistência ao Fogo & Visão Noturna'
+          - '&cForça I e +2 Vida durante a noite'
+      dayPassivePotionEffects:
+          - 'FIRE_RESISTANCE'
+          - 'NIGHT_VISION'
+      dayPassivePotionEffectsBase:
+          - 0
+          - 0
+      dayRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      dayPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_ARMOR'
+      dayPassiveGenericAttributesBase:
+          - 0.105
+          - 20.0
+          - 1.5
+          - 2.0
+      dayRacePassiveAttributesLevel:
+          - 0.0002
+          - 0.08
+          - 0.03
+          - 0.04
+      dayRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassivePotionEffects:
+          - 'FIRE_RESISTANCE'
+          - 'NIGHT_VISION'
+          - 'INCREASE_DAMAGE'
+      nightPassivePotionEffectsBase:
+          - 0
+          - 0
+          - 0
+      nightRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_ARMOR'
+      nightPassiveGenericAttributesBase:
+          - 0.11
+          - 24.0
+          - 2.5
+          - 3.0
+      nightRacePassiveAttributesLevel:
+          - 0.0002
+          - 0.08
+          - 0.03
+          - 0.04
+      nightRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      executeCommandUponSwitching:
+          - 'null'       
+   Shinigami:
+      displayName: '&4&lSHINIGAMI'
+      material: 'WITHER_SKELETON_SKULL'
+      guiPage: 1
+      isSubRace: false
+      subRaceType: ''
+      treeSlot: 5
+      levelRequire: 0
+      slot: 13
+      lvlType: 'HUNTING'
+      maxLevel: 100
+      gainXP: 2
+      xpPerLevel: 50
+      lore:
+          - '&8----- Shinigami -----'
+          - '&7Entidade espiritual ligada à transição'
+          - '&7das almas e à escuridão do Vazio.'
+          - ' '
+          - '&4----- Bônus por Nível -----'
+          - '&7+0.06 Vida & +0.04 Dano por Nível'
+          - '&cVelocidade de Ataque: 4.8 (Dia) | 5.5 (Noite)'
+          - '&5Visão Noturna & Velocidade I + Invisibilidade (Noite)'
+          - '&cVida inicial reduzida (16 HP)'
+      dayPassivePotionEffects:
+          - 'NIGHT_VISION'
+      dayPassivePotionEffectsBase:
+          - 0
+      dayRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      dayPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_ATTACK_SPEED'
+      dayPassiveGenericAttributesBase:
+          - 0.11
+          - 16.0
+          - 1.5
+          - 1.0
+          - 4.8
+      dayRacePassiveAttributesLevel:
+          - 0.0002
+          - 0.06
+          - 0.04
+          - 0.02
+          - 0.0
+      dayRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassivePotionEffects:
+          - 'NIGHT_VISION'
+          - 'SPEED'
+          - 'INVISIBILITY'
+      nightPassivePotionEffectsBase:
+          - 0
+          - 0
+          - 0
+      nightRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_ATTACK_SPEED'
+      nightPassiveGenericAttributesBase:
+          - 0.125
+          - 18.0
+          - 2.5
+          - 2.0
+          - 5.5
+      nightRacePassiveAttributesLevel:
+          - 0.0002
+          - 0.06
+          - 0.04
+          - 0.02
+          - 0.0
+      nightRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      executeCommandUponSwitching:
+          - 'null'
+   DriadeAstral:
+      displayName: '&d&lDRÍADE ASTRAL'
+      material: 'AMETHYST_SHARD'
+      guiPage: 1
+      isSubRace: false
+      subRaceType: ''
+      treeSlot: 4
+      levelRequire: 0
+      slot: 14
+      lvlType: 'RUNNING'
+      maxLevel: 100
+      gainXP: 2
+      xpPerLevel: 40
+      lore:
+          - '&d----- Dríade Astral -----'
+          - '&7Uma alma cuja essência está ligada'
+          - '&7aos corpos celestes e ao cosmos.'
+          - ' '
+          - '&5----- Bônus por Nível -----'
+          - '&7+0.08 Vida & +0.04 Armadura por Nível'
+          - '&5Visão Noturna & Queda Suave'
+          - '&5Regeneração I (Durante a noite)'
+      dayPassivePotionEffects:
+          - 'NIGHT_VISION'
+          - 'SLOW_FALLING'
+      dayPassivePotionEffectsBase:
+          - 0
+          - 0
+      dayRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      dayPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ARMOR'
+      dayPassiveGenericAttributesBase:
+          - 0.105
+          - 18.0
+          - 2.0
+      dayRacePassiveAttributesLevel:
+          - 0.0002
+          - 0.08
+          - 0.04
+      dayRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassivePotionEffects:
+          - 'NIGHT_VISION'
+          - 'SLOW_FALLING'
+          - 'REGENERATION'
+      nightPassivePotionEffectsBase:
+          - 0
+          - 0
+          - 0
+      nightRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ARMOR'
+      nightPassiveGenericAttributesBase:
+          - 0.12
+          - 20.0
+          - 3.0
+      nightRacePassiveAttributesLevel:
+          - 0.0002
+          - 0.08
+          - 0.04
+      nightRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      executeCommandUponSwitching:
+          - 'null'
+   Abissal:
+      displayName: '&3&lAbissal'
+      material: 'PRISMARINE_SHARD'
+      guiPage: 1
+      isSubRace: false
+      subRaceType: ''
+      treeSlot: 4
+      levelRequire: 0
+      slot: 15
+      lvlType: 'SWIMMING'
+      maxLevel: 100
+      gainXP: 2
+      xpPerLevel: 35
+      lore:
+          - '&3----- Abissal -----'
+          - '&7Ser nativo das profundezas costeiras.'
+          - '&7Respira na água, mas enfraquece em terra firme.'
+          - ' '
+          - '&e----- Dia (Debuffs) -----'
+          - '&c-1 Dano | -5% Velocidade'
+          - '&5----- Noite / Água (Buffs) -----'
+          - '&a+4 Vida Max | +1.5 Dano | Graça do Golfinho'
+          - ' '
+          - '&b----- Evolução -----'
+          - '&fPróxima evolução: &bGuardião das Profundezas'
+          - '&fNível necessário: &a100'
+      dayPassivePotionEffects:
+          - 'WATER_BREATHING'
+      dayPassivePotionEffectsBase:
+          - 0
+      dayRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      dayPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_MAX_HEALTH'
+      dayPassiveGenericAttributesBase:
+          - 0.095
+          - -1.0
+          - 20.0
+      dayRacePassiveAttributesLevel:
+          - 0.0
+          - 0.0
+          - 0.04
+      dayRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassivePotionEffects:
+          - 'WATER_BREATHING'
+          - 'DOLPHINS_GRACE'
+          - 'NIGHT_VISION'
+      nightPassivePotionEffectsBase:
+          - 0
+          - 0
+          - 0
+      nightRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassiveGenericAttributes:
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_MOVEMENT_SPEED'
+      nightPassiveGenericAttributesBase:
+          - 24.0
+          - 1.5
+          - 0.11
+      nightRacePassiveAttributesLevel:
+          - 0.04
+          - 0.02
+          - 0.0
+      nightRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      executeCommandUponSwitching:
+          - 'null'
+   GuardiaoDasProfundezas:
+      displayName: '&1&lGuardião das Profundezas'
+      material: 'PRISMARINE_BRICKS'
+      guiPage: 1
+      isSubRace: true
+      subRaceType: 'Abissal'
+      treeSlot: 22
+      levelRequire: 100
+      slot: 32
+      lvlType: 'SWIMMING'
+      maxLevel: 200
+      gainXP: 2
+      xpPerLevel: 45
+      lore:
+          - '&1----- Guardião das Profundezas -----'
+          - '&9Protetor colossal das trincheiras oceânicas.'
+          - '&9Ganha armadura pesada e regeneração na noite.'
+          - ' '
+          - '&e----- Dia (Debuffs) -----'
+          - '&c-1.5 Dano | -7% Velocidade'
+          - '&5----- Noite / Água (Buffs) -----'
+          - '&a+10 Vida Max | +3 Dano | +5 Armadura'
+          - ' '
+          - '&b----- Evolução -----'
+          - '&fPróxima evolução: &4Cthulhu'
+          - '&fNível necessário: &a200'
+      dayPassivePotionEffects:
+          - 'WATER_BREATHING'
+      dayPassivePotionEffectsBase:
+          - 0
+      dayRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      dayPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_MAX_HEALTH'
+      dayPassiveGenericAttributesBase:
+          - 0.093
+          - -1.5
+          - 22.0
+      dayRacePassiveAttributesLevel:
+          - 0.0
+          - 0.0
+          - 0.03
+      dayRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassivePotionEffects:
+          - 'WATER_BREATHING'
+          - 'DOLPHINS_GRACE'
+          - 'NIGHT_VISION'
+          - 'REGENERATION'
+      nightPassivePotionEffectsBase:
+          - 0
+          - 0
+          - 0
+          - 0
+      nightRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassiveGenericAttributes:
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_MOVEMENT_SPEED'
+      nightPassiveGenericAttributesBase:
+          - 30.0
+          - 3.0
+          - 5.0
+          - 0.12
+      nightRacePassiveAttributesLevel:
+          - 0.04
+          - 0.02
+          - 0.02
+          - 0.0
+      nightRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      executeCommandUponSwitching:
+          - 'null'
+   Cthulhu:
+      displayName: '&4&l&k||&r &4&lCthulhu&4&l&k ||'
+      material: 'HEART_OF_THE_SEA'
+      guiPage: 1
+      isSubRace: true
+      subRaceType: 'Abissal'
+      treeSlot: 40
+      levelRequire: 200
+      slot: 30
+      lvlType: 'SWIMMING'
+      maxLevel: 300
+      gainXP: 2
+      xpPerLevel: 55
+      lore:
+          - '&4----- Cthulhu -----'
+          - '&cA entidade cósmica adormecida nas profundezas.'
+          - '&cDevastador sob as águas, imparável no mar.'
+          - ' '
+          - '&e----- Dia (Debuffs) -----'
+          - '&c-2.5 Dano | -10% Velocidade'
+          - '&5----- Noite / Água (Buffs) -----'
+          - '&a+18 Vida Max | +5 Dano | +8 Armadura | Conduit Power'
+          - ' '
+          - '&b----- Evolução -----'
+          - '&cForma Final Alcançada!'
+      dayPassivePotionEffects:
+          - 'WATER_BREATHING'
+      dayPassivePotionEffectsBase:
+          - 0
+      dayRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      dayPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_MAX_HEALTH'
+      dayPassiveGenericAttributesBase:
+          - 0.090
+          - -2.5
+          - 24.0
+      dayRacePassiveAttributesLevel:
+          - 0.0
+          - 0.0
+          - 0.03
+      dayRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassivePotionEffects:
+          - 'WATER_BREATHING'
+          - 'CONDUIT_POWER'
+          - 'NIGHT_VISION'
+          - 'REGENERATION'
+          - 'DOLPHINS_GRACE'
+      nightPassivePotionEffectsBase:
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+      nightRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassiveGenericAttributes:
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_KNOCKBACK_RESISTANCE'
+          - 'GENERIC_MOVEMENT_SPEED'
+      nightPassiveGenericAttributesBase:
+          - 38.0
+          - 5.0
+          - 8.0
+          - 0.4
+          - 0.13
+      nightRacePassiveAttributesLevel:
+          - 0.05
+          - 0.02
+          - 0.02
+          - 0.0
+          - 0.0
+      nightRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      executeCommandUponSwitching:
+          - 'null'
+   LobisomemComum:
+      displayName: '&8&lLobisomem'
+      material: 'LEATHER'
+      guiPage: 1
+      isSubRace: false
+      subRaceType: ''
+      treeSlot: 4
+      levelRequire: 0
+      slot: 16
+      lvlType: 'RUNNING'
+      maxLevel: 100
+      gainXP: 2
+      xpPerLevel: 35
+      lore:
+          - '&8----- Lobisomem Comum -----'
+          - '&7Um humano infectado pela maldição da lua.'
+          - '&7Sofre fraqueza de dia, mas ganha força à noite.'
+          - ' '
+          - '&e----- Dia (Debuffs) -----'
+          - '&c-1 Dano | -4% Velocidade | Fome I'
+          - '&5----- Noite (Buffs) -----'
+          - '&a+4 Vida Max | +1.5 Dano | +2 Armadura | Visão Noturna'
+          - ' '
+          - '&b----- Evolução -----'
+          - '&fPróxima evolução: &6Alfa Lobisomem (Nível 100)'
+      dayPassivePotionEffects:
+          - 'HUNGER'
+      dayPassivePotionEffectsBase:
+          - 0
+      dayRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      dayPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_MAX_HEALTH'
+      dayPassiveGenericAttributesBase:
+          - 0.096
+          - -1.0
+          - 20.0
+      dayRacePassiveAttributesLevel:
+          - 0.0
+          - 0.0
+          - 0.04
+      dayRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassivePotionEffects:
+          - 'REGENERATION'
+          - 'NIGHT_VISION'
+          - 'JUMP'
+      nightPassivePotionEffectsBase:
+          - 0
+          - 0
+          - 0
+      nightRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_ARMOR'
+      nightPassiveGenericAttributesBase:
+          - 0.115
+          - 24.0
+          - 1.5
+          - 2.0
+      nightRacePassiveAttributesLevel:
+          - 0.0
+          - 0.04
+          - 0.02
+          - 0.01
+      nightRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      executeCommandUponSwitching:
+          - 'null' 
+   AlfaLobisomem:
+      displayName: '&6&lAlfa Lobisomem'
+      material: 'IRON_SWORD'
+      guiPage: 1
+      isSubRace: true
+      subRaceType: 'LobisomemComum'
+      treeSlot: 22
+      levelRequire: 100
+      slot: 19
+      lvlType: 'RUNNING'
+      maxLevel: 200
+      gainXP: 2
+      xpPerLevel: 45
+      lore:
+          - '&6----- Alfa Lobisomem -----'
+          - '&eO líder impiedoso da matilha.'
+          - '&eSeus instintos são mais afiados e letais.'
+          - ' '
+          - '&e----- Dia (Debuffs) -----'
+          - '&c-1.5 Dano | -6% Velocidade | Fome I'
+          - '&5----- Noite (Buffs) -----'
+          - '&a+8 Vida Max | +3 Dano | +4 Armadura | Visão Noturna'
+          - ' '
+          - '&b----- Evolução -----'
+          - '&fPróxima evolução: &4Lobisomem Primordial (Nível 200)'
+      dayPassivePotionEffects:
+          - 'HUNGER'
+      dayPassivePotionEffectsBase:
+          - 0
+      dayRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      dayPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_MAX_HEALTH'
+      dayPassiveGenericAttributesBase:
+          - 0.094
+          - -1.5
+          - 22.0
+      dayRacePassiveAttributesLevel:
+          - 0.0
+          - 0.0
+          - 0.04
+      dayRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassivePotionEffects:
+          - 'REGENERATION'
+          - 'NIGHT_VISION'
+          - 'JUMP'
+      nightPassivePotionEffectsBase:
+          - 0
+          - 0
+          - 1
+      nightRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_ARMOR'
+      nightPassiveGenericAttributesBase:
+          - 0.125
+          - 28.0
+          - 3.0
+          - 4.0
+      nightRacePassiveAttributesLevel:
+          - 0.0
+          - 0.04
+          - 0.02
+          - 0.02
+      nightRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      executeCommandUponSwitching:
+          - 'null'
+   LobisomemPrimordial:
+      displayName: '&4&l&k||&r &4&lLobisomem Primordial&4&l&k ||'
+      material: 'NETHERITE_SWORD'
+      guiPage: 1
+      isSubRace: true
+      subRaceType: 'LobisomemComum'
+      treeSlot: 40
+      levelRequire: 200
+      slot: 28
+      lvlType: 'RUNNING'
+      maxLevel: 300
+      gainXP: 2
+      xpPerLevel: 55
+      lore:
+          - '&4----- Lobisomem Primordial -----'
+          - '&cO ápice ancestral da linhagem bestial.'
+          - '&cUma verdadeira força da natureza na escuridão.'
+          - ' '
+          - '&e----- Dia (Debuffs) -----'
+          - '&c-8% Velocidade'
+          - '&5----- Noite (Buffs) -----'
+          - '&a+14 Vida Max | +4.5 Dano | +6 Armadura | Visão Noturna'
+          - ' '
+          - '&b----- Evolução -----'
+          - '&cForma Final Alcançada!'
+      dayPassivePotionEffects: []
+      dayPassivePotionEffectsBase: []
+      dayRaceDataPotion: []
+      dayPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+      dayPassiveGenericAttributesBase:
+          - 0.092
+          - 24.0
+      dayRacePassiveAttributesLevel:
+          - 0.0
+          - 0.04
+      dayRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassivePotionEffects:
+          - 'REGENERATION'
+          - 'NIGHT_VISION'
+          - 'JUMP'
+      nightPassivePotionEffectsBase:
+          - 1
+          - 0
+          - 1
+      nightRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_ARMOR'
+      nightPassiveGenericAttributesBase:
+          - 0.135
+          - 34.0
+          - 4.5
+          - 6.0
+      nightRacePassiveAttributesLevel:
+          - 0.0
+          - 0.05
+          - 0.02
+          - 0.02
+      nightRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      executeCommandUponSwitching:
+          - 'null'
+   Specter:
+     displayName: '&5&lSpecter'
+     material: 'SOUL_LANTERN'
+     guiPage: 1
+     isSubRace: false
+     subRaceType: ''
+     treeSlot: 4
+     levelRequire: 0
+     slot: 19
+     lvlType: 'RUNNING'
+     maxLevel: 100
+     gainXP: 2
+     xpPerLevel: 35
+     lore:
+         - '&5----- Specter -----'
+         - '&7Uma criatura que perdeu sua conexão'
+         - '&7com o mundo físico.'
+         - ' '
+         - '&5----- Efeitos Passivos -----'
+         - '&5Visão Noturna permanente'
+         - '&5Velocidade e Ataque rápidos (Forte à noite)'
+         - '&cVida máxima reduzida (12 HP)'
+         - ' '
+         - '&b----- Evolução -----'
+         - '&fPróxima evolução: &dPessoa do Vazio (Nível 100)'
+     dayPassivePotionEffects:
+         - 'NIGHT_VISION'
+     dayPassivePotionEffectsBase:
+         - 0
+     dayRaceDataPotion:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     dayPassiveGenericAttributes:
+         - 'GENERIC_MOVEMENT_SPEED'
+         - 'GENERIC_MAX_HEALTH'
+         - 'GENERIC_ATTACK_SPEED'
+     dayPassiveGenericAttributesBase:
+         - 0.095
+         - 12.0
+         - 4.6
+     dayRacePassiveAttributesLevel:
+         - 0.0001
+         - 0.04
+         - 0.0
+     dayRaceDataAttribute:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     nightPassivePotionEffects:
+         - 'NIGHT_VISION'
+     nightPassivePotionEffectsBase:
+         - 0
+     nightRaceDataPotion:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     nightPassiveGenericAttributes:
+         - 'GENERIC_MOVEMENT_SPEED'
+         - 'GENERIC_MAX_HEALTH'
+         - 'GENERIC_ATTACK_SPEED'
+     nightPassiveGenericAttributesBase:
+         - 0.125
+         - 12.0
+         - 5.0
+     nightRacePassiveAttributesLevel:
+         - 0.0001
+         - 0.04
+         - 0.0
+     nightRaceDataAttribute:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     executeCommandUponSwitching:
+         - 'null'
+   PessoaDoVazio:
+      displayName: '&5&l&k||&r &d&lPESSOA DO VAZIO&5&l&k ||'
+      material: 'ENDER_EYE'
+      guiPage: 1
+      isSubRace: true
+      subRaceType: 'Specter'
+      treeSlot: 22
+      levelRequire: 100
+      slot: 29
+      lvlType: 'RUNNING'
+      maxLevel: 200
+      gainXP: 2
+      xpPerLevel: 45
+      lore:
+          - '&5----- &dPessoa do Vazio &5-----'
+          - '&7Um Specter que transcendeu o plano espiritual'
+          - '&7e absorveu a própria essência do Vazio.'
+          - ' '
+          - '&5----- Efeitos Passivos -----'
+          - '&aVisão Noturna & Queda Suave permanentes'
+          - '&aDia: 20 HP | +1.5 Dano | +3 Armadura | Ataque Rápido'
+          - '&aNoite: 24 HP | +3.0 Dano | +4 Armadura | Vel I & Salto II'
+          - ' '
+          - '&b----- Evolução -----'
+          - '&fPróxima evolução: &5&lGovernante do Vazio'
+          - '&fNível necessário: &a200'
+      dayPassivePotionEffects:
+          - 'NIGHT_VISION'
+      dayPassivePotionEffectsBase:
+          - 0
+      dayRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      dayPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ATTACK_SPEED'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_ARMOR'
+      dayPassiveGenericAttributesBase:
+          - 0.115
+          - 20.0
+          - 5.0
+          - 1.5
+          - 3.0
+      dayRacePassiveAttributesLevel:
+          - 0.0001
+          - 0.05
+          - 0.0
+          - 0.02
+          - 0.015
+      dayRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassivePotionEffects:
+          - 'NIGHT_VISION'
+          - 'JUMP'
+          - 'SPEED'
+          - 'SATURATION'
+      nightPassivePotionEffectsBase:
+          - 0
+          - 1
+          - 0
+          - 0
+      nightRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ATTACK_SPEED'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_ARMOR'
+      nightPassiveGenericAttributesBase:
+          - 0.125
+          - 24.0
+          - 5.4
+          - 3.0
+          - 4.0
+      nightRacePassiveAttributesLevel:
+          - 0.0001
+          - 0.05
+          - 0.0
+          - 0.02
+          - 0.015
+      nightRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      executeCommandUponSwitching:
+          - 'null'
+   GovernanteDoVazio:
+      displayName: '&5&l&k|||&r &5&lGOVERNANTE DO VAZIO&5&l&k |||'
+      material: 'END_CRYSTAL'
+      guiPage: 1
+      isSubRace: true
+      subRaceType: 'Specter'
+      treeSlot: 40
+      levelRequire: 200
+      slot: 29
+      lvlType: 'RUNNING'
+      maxLevel: 300
+      gainXP: 2
+      xpPerLevel: 55
+      lore:
+          - '&5----- &dGovernante do Vazio &5-----'
+          - '&7O soberano absoluto do abismo dimensional,'
+          - '&7de onde aqueles que caem jamais retornam.'
+          - ' '
+          - '&5----- Poder Absoluto Permanente -----'
+          - '&a28 a 53 HP | 19 Dano Base | +7 Armadura'
+          - '&aVisão Noturna, Queda Suave, Velocidade II & Salto II'
+          - '&a30% de Resistência a Repulsão'
+      dayPassivePotionEffects:
+          - 'NIGHT_VISION'
+          - 'JUMP'
+          - 'SPEED'
+      dayPassivePotionEffectsBase:
+          - 0
+          - 1
+          - 1
+      dayRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      dayPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ATTACK_SPEED'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_KNOCKBACK_RESISTANCE'
+      dayPassiveGenericAttributesBase:
+          - 0.135
+          - 28.0
+          - 5.8
+          - 19.0
+          - 7.0
+          - 0.3
+      dayRacePassiveAttributesLevel:
+          - 0.0001
+          - 0.05
+          - 0.0
+          - 0.0
+          - 0.02
+          - 0.0
+      dayRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassivePotionEffects:
+          - 'NIGHT_VISION'
+          - 'JUMP'
+          - 'SPEED'
+          - 'SATURATION'
+      nightPassivePotionEffectsBase:
+          - 0
+          - 1
+          - 1
+          - 1
+      nightRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ATTACK_SPEED'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_KNOCKBACK_RESISTANCE'
+      nightPassiveGenericAttributesBase:
+          - 0.135
+          - 28.0
+          - 5.8
+          - 19.0
+          - 7.0
+          - 0.3
+      nightRacePassiveAttributesLevel:
+          - 0.0001
+          - 0.05
+          - 0.0
+          - 0.0
+          - 0.02
+          - 0.0
+      nightRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      executeCommandUponSwitching:
+          - 'null'
+   Wyvern:
+      displayName: '&6&lDragão Wyvern'
+      material: 'BLAZE_SPAWN_EGG'
+      guiPage: 1
+      isSubRace: false
+      subRaceType: ''
+      treeSlot: 4
+      levelRequire: 0
+      slot: 20
+      lvlType: 'RUNNING'
+      maxLevel: 100
+      gainXP: 2
+      xpPerLevel: 40
+      lore:
+          - '&6----- Dragão Wyvern -----'
+          - '&7Uma criatura dracônica de força'
+          - '&7e resistência extraordinárias.'
+          - ' '
+          - '&5----- Vantagens -----'
+          - '&c16 Corações (32 HP) & +6 Armadura'
+          - '&c+1.5 Dano corpo a corpo & Resistência ao fogo'
+          - '&cEscala Vida e Dano por nível'
+          - ' '
+          - '&e----- Fraquezas -----'
+          - '&eVelocidade de ataque reduzida (-15%)'
+          - '&eApetite Voraz (Fome I permanente)'
+          - '&b----- Evolução -----'
+          - '&fPróxima evolução: &c&lDRAGÃO ANCESTRAL'
+          - '&fNível necessário: &a200'
+      dayPassivePotionEffects:
+          - 'FIRE_RESISTANCE'
+          - 'HUNGER'
+      dayPassivePotionEffectsBase:
+          - 0
+          - 0
+      dayRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      dayPassiveGenericAttributes:
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_KNOCKBACK_RESISTANCE'
+          - 'GENERIC_ATTACK_SPEED'
+          - 'GENERIC_ATTACK_DAMAGE'
+      dayPassiveGenericAttributesBase:
+          - 40.0
+          - 0.115
+          - 10.0
+          - 0.2
+          - 3.4
+          - 3.5
+      dayRacePassiveAttributesLevel:
+          - 0.08
+          - 0.0
+          - 0.04
+          - 0.0
+          - 0.0
+          - 0.03
+      dayRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassivePotionEffects:
+          - 'FIRE_RESISTANCE'
+          - 'HUNGER'
+      nightPassivePotionEffectsBase:
+          - 0
+          - 0
+      nightRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassiveGenericAttributes:
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_KNOCKBACK_RESISTANCE'
+          - 'GENERIC_ATTACK_SPEED'
+          - 'GENERIC_ATTACK_DAMAGE'
+      nightPassiveGenericAttributesBase:
+          - 40.0
+          - 0.115
+          - 6.0
+          - 0.2
+          - 3.4
+          - 2.5
+      nightRacePassiveAttributesLevel:
+          - 0.08
+          - 0.0
+          - 0.04
+          - 0.0
+          - 0.0
+          - 0.03
+      nightRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      executeCommandUponSwitching:
+          - 'null'
+   DragaoAncestral:
+      displayName: '&4&l&k|||&r &c&lDRAGÃO ANCESTRAL&4&l&k |||'
+      material: 'DRAGON_HEAD'
+      guiPage: 1
+      isSubRace: true
+      subRaceType: 'Wyvern'
+      treeSlot: 22
+      levelRequire: 200
+      slot: 31
+      lvlType: 'RUNNING'
+      maxLevel: 300
+      gainXP: 2
+      xpPerLevel: 50
+      lore:
+          - '&4----- &c&lDragão Ancestral &4-----'
+          - '&7Uma lenda viva dos céus, ostentando o dobro'
+          - '&7da força e resistência de um Wyvern comum.'
+          - ' '
+          - '&4----- Vantagens Supremas -----'
+          - '&c32 Corações (64 HP) & +12 Armadura'
+          - '&c+3.0 Dano base & Resistência ao Fogo'
+          - '&c40% de Resistência a Repulsão'
+          - '&cEscala Vida, Armadura e Dano em dobro por nível'
+          - ' '
+          - '&e----- Fraquezas -----'
+          - '&eVelocidade de ataque pesada (-15%)'
+          - '&eApetite Dracônico (Fome II permanente)'
+      dayPassivePotionEffects:
+          - 'FIRE_RESISTANCE'
+          - 'HUNGER'
+      dayPassivePotionEffectsBase:
+          - 0
+          - 1
+      dayRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      dayPassiveGenericAttributes:
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_KNOCKBACK_RESISTANCE'
+          - 'GENERIC_ATTACK_SPEED'
+          - 'GENERIC_ATTACK_DAMAGE'
+      dayPassiveGenericAttributesBase:
+          - 64.0
+          - 0.115
+          - 12.0
+          - 0.4
+          - 3.4
+          - 5.0
+      dayRacePassiveAttributesLevel:
+          - 0.16
+          - 0.0
+          - 0.08
+          - 0.0
+          - 0.0
+          - 0.06
+      dayRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassivePotionEffects:
+          - 'FIRE_RESISTANCE'
+          - 'HUNGER'
+      nightPassivePotionEffectsBase:
+          - 0
+          - 1
+      nightRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassiveGenericAttributes:
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_KNOCKBACK_RESISTANCE'
+          - 'GENERIC_ATTACK_SPEED'
+          - 'GENERIC_ATTACK_DAMAGE'
+      nightPassiveGenericAttributesBase:
+          - 64.0
+          - 0.115
+          - 12.0
+          - 0.4
+          - 3.4
+          - 3.0
+      nightRacePassiveAttributesLevel:
+          - 0.16
+          - 0.0
+          - 0.08
+          - 0.0
+          - 0.0
+          - 0.06
+      nightRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      executeCommandUponSwitching:
+          - 'null'
+   Fada:
+     displayName: '&d&lFADA'
+     material: 'GLOWSTONE_DUST'
+     guiPage: 1
+     isSubRace: false
+     subRaceType: ''
+     treeSlot: 4
+     levelRequire: 0
+     slot: 21
+     lvlType: 'RUNNING'
+     maxLevel: 100
+     gainXP: 2
+     xpPerLevel: 35
+     lore:
+         - '&d----- Fada -----'
+         - '&7Pequenos seres mágicos nascidos da luz estelar.'
+         - '&7Extremamente ágeis e leves, porém frágeis.'
+         - ' '
+         - '&5----- Efeitos Passivos -----'
+         - '&aVelocidade II, Salto II & Queda Suave'
+         - '&aRegeneração I (Ativa no escuro/noite)'
+         - '&cVida máxima reduzida: 12 HP (-4 corações)'
+         - '&bEvolui para Rainha das Fadas no Nível 100'
+     dayPassivePotionEffects:
+         - 'SPEED'
+         - 'JUMP'
+         - 'SLOW_FALLING'
+     dayPassivePotionEffectsBase:
+         - 1
+         - 1
+         - 0
+     dayRaceDataPotion:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     dayPassiveGenericAttributes:
+         - 'GENERIC_MOVEMENT_SPEED'
+         - 'GENERIC_MAX_HEALTH'
+     dayPassiveGenericAttributesBase:
+         - 0.12
+         - 12.0
+     dayRacePassiveAttributesLevel:
+         - 0.0002
+         - 0.03
+     dayRaceDataAttribute:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     nightPassivePotionEffects:
+         - 'SPEED'
+         - 'JUMP'
+         - 'SLOW_FALLING'
+         - 'REGENERATION'
+     nightPassivePotionEffectsBase:
+         - 1
+         - 1
+         - 0
+         - 0
+     nightRaceDataPotion:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     nightPassiveGenericAttributes:
+         - 'GENERIC_MOVEMENT_SPEED'
+         - 'GENERIC_MAX_HEALTH'
+     nightPassiveGenericAttributesBase:
+         - 0.125
+         - 14.0
+     nightRacePassiveAttributesLevel:
+         - 0.0002
+         - 0.03
+     nightRaceDataAttribute:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     executeCommandUponSwitching:
+         - 'resize admin scale 0.5 {player}'
+         - 'fly {player}'
+   RainhaDasFadas:
+     displayName: '&d&l&k||&r &d&lRAINHA DAS FADAS&d&l&k ||'
+     material: 'NETHER_STAR'
+     guiPage: 1
+     isSubRace: true
+     subRaceType: 'Fada'
+     treeSlot: 22
+     levelRequire: 100
+     slot: 17
+     lvlType: 'RUNNING'
+     maxLevel: 200
+     gainXP: 2
+     xpPerLevel: 45
+     lore:
+         - '&d----- Rainha das Fadas -----'
+         - '&7A soberana absoluta dos reinos mágicos da floresta.'
+         - '&7Sua magia abençoa aliados e consome inimigos.'
+         - ' '
+         - '&5----- Poderes Supremos -----'
+         - '&aVelocidade III, Salto III, Queda Suave & Regeneração II'
+         - '&aVida máxima: 22 HP & Sorte II'
+         - '&bForma Evoluída Superior'
+     dayPassivePotionEffects:
+         - 'SPEED'
+         - 'JUMP'
+         - 'SLOW_FALLING'
+         - 'REGENERATION'
+         - 'LUCK'
+     dayPassivePotionEffectsBase:
+         - 2
+         - 2
+         - 0
+         - 1
+         - 1
+     dayRaceDataPotion:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     dayPassiveGenericAttributes:
+         - 'GENERIC_MOVEMENT_SPEED'
+         - 'GENERIC_MAX_HEALTH'
+         - 'GENERIC_LUCK'
+         - 'GENERIC_ARMOR'
+     dayPassiveGenericAttributesBase:
+         - 0.13
+         - 22.0
+         - 2.0
+         - 3.0
+     dayRacePassiveAttributesLevel:
+         - 0.0002
+         - 0.04
+         - 0.02
+         - 0.01
+     dayRaceDataAttribute:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     nightPassivePotionEffects:
+         - 'SPEED'
+         - 'JUMP'
+         - 'SLOW_FALLING'
+         - 'REGENERATION'
+         - 'LUCK'
+     nightPassivePotionEffectsBase:
+         - 2
+         - 2
+         - 0
+         - 1
+         - 1
+     nightRaceDataPotion:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     nightPassiveGenericAttributes:
+         - 'GENERIC_MOVEMENT_SPEED'
+         - 'GENERIC_MAX_HEALTH'
+         - 'GENERIC_LUCK'
+         - 'GENERIC_ARMOR'
+     nightPassiveGenericAttributesBase:
+         - 0.135
+         - 24.0
+         - 2.0
+         - 3.0
+     nightRacePassiveAttributesLevel:
+         - 0.0002
+         - 0.04
+         - 0.02
+         - 0.01
+     nightRaceDataAttribute:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     executeCommandUponSwitching:
+         - 'null'
+   Elf:
+     displayName: '&2&lELFO'
+     material: 'BOW'
+     guiPage: 1
+     isSubRace: false
+     subRaceType: ''
+     treeSlot: 4
+     levelRequire: 0
+     slot: 22
+     lvlType: 'RUNNING'
+     maxLevel: 100
+     gainXP: 2
+     xpPerLevel: 35
+     lore:
+         - '&2----- &aElfo &2-----'
+         - '&7Ágeis e dotados de graça arcana natural.'
+         - '&7Movem-se com velocidade, mas são mais frágeis.'
+         - ' '
+         - '&5----- Efeitos Passivos -----'
+         - '&aVelocidade II & Salto III'
+         - '&c-2 Corações de Vida Máxima (16 HP)'
+         - '&bEvolui para Elfo Superior no Nível 100'
+     dayPassivePotionEffects:
+         - 'SPEED'
+         - 'JUMP'
+     dayPassivePotionEffectsBase:
+         - 1
+         - 2
+     dayRaceDataPotion:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     dayPassiveGenericAttributes:
+         - 'GENERIC_MOVEMENT_SPEED'
+         - 'GENERIC_MAX_HEALTH'
+     dayPassiveGenericAttributesBase:
+         - 0.11
+         - 16.0
+     dayRacePassiveAttributesLevel:
+         - 0.0001
+         - 0.04
+     dayRaceDataAttribute:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     nightPassivePotionEffects:
+         - 'SPEED'
+         - 'JUMP'
+     nightPassivePotionEffectsBase:
+         - 1
+         - 2
+     nightRaceDataPotion:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     nightPassiveGenericAttributes:
+         - 'GENERIC_MOVEMENT_SPEED'
+         - 'GENERIC_MAX_HEALTH'
+     nightPassiveGenericAttributesBase:
+         - 0.11 
+         - 16.0
+     nightRacePassiveAttributesLevel:
+         - 0.0001
+         - 0.04
+     nightRaceDataAttribute:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     executeCommandUponSwitching:
+         - 'null'
+   SuperiorElf:
+     displayName: '&2&lELFO SUPERIOR'
+     material: 'SPECTRAL_ARROW'
+     guiPage: 1
+     isSubRace: true
+     subRaceType: 'Elf'
+     treeSlot: 22
+     levelRequire: 100
+     slot: 10
+     lvlType: 'RUNNING'
+     maxLevel: 200
+     gainXP: 2
+     xpPerLevel: 45
+     lore:
+         - '&2----- &aElfo Superior &2-----'
+         - '&7Elfos de alta linhagem com domínio mágico superior.'
+         - '&7Mais resistentes e ágeis que os elfos comuns.'
+         - ' '
+         - '&5----- Efeitos Passivos -----'
+         - '&aVelocidade II, Salto IV & Sorte I'
+         - '&aVida máxima restaurada e aumentada (24 HP)'
+         - '&bEvolui para Grande Mestre Élfico no Nível 200'
+     dayPassivePotionEffects:
+         - 'SPEED'
+         - 'JUMP'
+         - 'LUCK'
+     dayPassivePotionEffectsBase:
+         - 1
+         - 3
+         - 0
+     dayRaceDataPotion:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     dayPassiveGenericAttributes:
+         - 'GENERIC_MOVEMENT_SPEED'
+         - 'GENERIC_MAX_HEALTH'
+         - 'GENERIC_LUCK'
+     dayPassiveGenericAttributesBase:
+         - 0.115
+         - 24.0
+         - 1.0
+     dayRacePassiveAttributesLevel:
+         - 0.0001
+         - 0.05
+         - 0.02
+     dayRaceDataAttribute:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     nightPassivePotionEffects:
+         - 'SPEED'
+         - 'JUMP'
+         - 'LUCK'
+     nightPassivePotionEffectsBase:
+         - 1
+         - 3
+         - 0
+     nightRaceDataPotion:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     nightPassiveGenericAttributes:
+         - 'GENERIC_MOVEMENT_SPEED'
+         - 'GENERIC_MAX_HEALTH'
+         - 'GENERIC_LUCK'
+     nightPassiveGenericAttributesBase:
+         - 0.115 
+         - 24.0
+         - 1.0
+     nightRacePassiveAttributesLevel:
+         - 0.0001
+         - 0.05
+         - 0.02
+     nightRaceDataAttribute:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     executeCommandUponSwitching:
+         - 'null'
+   GrandmasterElf:
+     displayName: '&2&lGRANDE MESTRE ÉLFICO'
+     material: 'ENCHANTED_GOLDEN_APPLE'
+     guiPage: 1
+     isSubRace: true
+     subRaceType: 'Elf'
+     treeSlot: 40
+     levelRequire: 200
+     slot: 10
+     lvlType: 'RUNNING'
+     maxLevel: 300
+     gainXP: 2
+     xpPerLevel: 55
+     lore:
+         - '&2----- &aGrande Mestre Élfico &2-----'
+         - '&7O ápice da sabedoria e poder ancestral dos elfos.'
+         - '&7Guardiões supremos das florestas e da magia.'
+         - ' '
+         - '&5----- Efeitos Passivos -----'
+         - '&aVelocidade III, Salto IV, Sorte II & Queda Suave'
+         - '&aVida máxima: 20 Corações (40 HP) & +6 Armadura'
+         - '&cForma Final Alcançada!'
+     dayPassivePotionEffects:
+         - 'SPEED'
+         - 'JUMP'
+         - 'LUCK'
+         - 'SLOW_FALLING'
+     dayPassivePotionEffectsBase:
+         - 2
+         - 3
+         - 1
+         - 0
+     dayRaceDataPotion:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     dayPassiveGenericAttributes:
+         - 'GENERIC_MOVEMENT_SPEED'
+         - 'GENERIC_MAX_HEALTH'
+         - 'GENERIC_ARMOR'
+     dayPassiveGenericAttributesBase:
+         - 0.125
+         - 40.0
+         - 6.0
+     dayRacePassiveAttributesLevel:
+         - 0.0001
+         - 0.06
+         - 0.02
+     dayRaceDataAttribute:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     nightPassivePotionEffects:
+         - 'SPEED'
+         - 'JUMP'
+         - 'LUCK'
+         - 'SLOW_FALLING'
+     nightPassivePotionEffectsBase:
+         - 2
+         - 3
+         - 1
+         - 0
+     nightRaceDataPotion:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     nightPassiveGenericAttributes:
+         - 'GENERIC_MOVEMENT_SPEED'
+         - 'GENERIC_MAX_HEALTH'
+         - 'GENERIC_ARMOR'
+     nightPassiveGenericAttributesBase:
+         - 0.125 
+         - 40.0
+         - 6.0
+     nightRacePassiveAttributesLevel:
+         - 0.0001
+         - 0.06
+         - 0.02
+     nightRaceDataAttribute:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     executeCommandUponSwitching:
+         - 'null'
+   Anao:
+      displayName: '&6&lANÃO'
+      material: 'IRON_PICKAXE'
+      guiPage: 1
+      isSubRace: false
+      subRaceType: ''
+      treeSlot: 1
+      levelRequire: 0
+      slot: 23
+      lvlType: 'MINER'
+      maxLevel: 100
+      gainXP: 2
+      xpPerLevel: 45
+      lore:
+          - '&6----- &eAnão &6-----'
+          - '&7Mestres das profundezas, forja e mineração.'
+          - '&7Resistentes como rocha, mas de passos curtos.'
+          - ' '
+          - '&5----- Efeitos Passivos -----'
+          - '&aPressa II (Mineração rápida)'
+          - '&aVida máxima: 13 Corações (26 HP) & +4 Armadura'
+          - '&cVelocidade reduzida (-8%)'
+          - '&bEvolui para Anão Ancião no Nível 100'
+      dayPassivePotionEffects:
+          - 'FAST_DIGGING'
+      dayPassivePotionEffectsBase:
+          - 1
+      dayRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      dayPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_KNOCKBACK_RESISTANCE'
+      dayPassiveGenericAttributesBase:
+          - 0.092
+          - 26.0
+          - 4.0
+          - 0.3
+      dayRacePassiveAttributesLevel:
+          - 0.0
+          - 0.06
+          - 0.03
+          - 0.0
+      dayRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassivePotionEffects:
+          - 'FAST_DIGGING'
+          - 'NIGHT_VISION'
+      nightPassivePotionEffectsBase:
+          - 1
+          - 0
+      nightRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y < 60 -1 ALL ALL ALL ALL'
+      nightPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_KNOCKBACK_RESISTANCE'
+      nightPassiveGenericAttributesBase:
+          - 0.092
+          - 26.0
+          - 4.0
+          - 0.3
+      nightRacePassiveAttributesLevel:
+          - 0.0
+          - 0.06
+          - 0.03
+          - 0.0
+      nightRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      executeCommandUponSwitching:
+          - 'null'
+   AnaoAnciao:
+      displayName: '&6&l&k||&r &e&lANÃO ANCIÃO&6&l&k ||'
+      material: 'NETHERITE_PICKAXE'
+      guiPage: 1
+      isSubRace: true
+      subRaceType: 'Anao'
+      treeSlot: 2
+      levelRequire: 100
+      slot: 12
+      lvlType: 'MINER'
+      maxLevel: 200
+      gainXP: 2
+      xpPerLevel: 55
+      lore:
+          - '&6----- &eAnão Ancião &6-----'
+          - '&7Lenda viva das montanhas mais antigas.'
+          - '&7Endurecido por séculos nas profundezas.'
+          - ' '
+          - '&5----- Efeitos Passivos -----'
+          - '&aPressa IV & Visão Noturna nas cavernas'
+          - '&aVida máxima: 17 Corações (34 HP) & +8 Armadura'
+          - '&a+2 Dano corpo a corpo & 60% Resistência a repulsão'
+          - '&cVelocidade reduzida (-6%)'
+      dayPassivePotionEffects:
+          - 'FAST_DIGGING'
+          - 'NIGHT_VISION'
+      dayPassivePotionEffectsBase:
+          - 3
+          - 0
+      dayRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y < 60 -1 ALL ALL ALL ALL'
+      dayPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_KNOCKBACK_RESISTANCE'
+          - 'GENERIC_ATTACK_DAMAGE'
+      dayPassiveGenericAttributesBase:
+          - 0.094
+          - 34.0
+          - 8.0
+          - 0.6
+          - 2.0
+      dayRacePassiveAttributesLevel:
+          - 0.0
+          - 0.05
+          - 0.03
+          - 0.0
+          - 0.02
+      dayRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassivePotionEffects:
+          - 'FAST_DIGGING'
+          - 'NIGHT_VISION'
+      nightPassivePotionEffectsBase:
+          - 3
+          - 0
+      nightRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y < 60 -1 ALL ALL ALL ALL'
+      nightPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_KNOCKBACK_RESISTANCE'
+          - 'GENERIC_ATTACK_DAMAGE'
+      nightPassiveGenericAttributesBase:
+          - 0.094
+          - 34.0
+          - 8.0
+          - 0.6
+          - 2.0
+      nightRacePassiveAttributesLevel:
+          - 0.0
+          - 0.05
+          - 0.03
+          - 0.0
+          - 0.02
+      nightRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      executeCommandUponSwitching:
+          - 'null'   
+   Anjo:
+     displayName: '&e&lANJO'
+     material: 'FEATHER'
+     guiPage: 1
+     isSubRace: false
+     subRaceType: ''
+     treeSlot: 4
+     levelRequire: 0
+     slot: 24
+     lvlType: 'RUNNING'
+     maxLevel: 100
+     gainXP: 2
+     xpPerLevel: 35
+     lore:
+         - '&e----- Anjo -----'
+         - '&7Seres celestiais abençoados com a luz sagrada.'
+         - '&7Leves e graciosos, abençoados pelos céus.'
+         - ' '
+         - '&5----- Efeitos Passivos -----'
+         - '&aQueda Suave & Sorte I'
+         - '&aHeroi da Vila & Saturação leve'
+         - '&bEvolui para Arcanjo no Nível 100'
+     dayPassivePotionEffects:
+         - 'SLOW_FALLING'
+         - 'LUCK'
+         - 'HERO_OF_THE_VILLAGE'
+         - 'SATURATION'
+     dayPassivePotionEffectsBase:
+         - 0
+         - 0
+         - 0
+         - 0
+     dayRaceDataPotion:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     dayPassiveGenericAttributes:
+         - 'GENERIC_MOVEMENT_SPEED'
+         - 'GENERIC_MAX_HEALTH'
+         - 'GENERIC_LUCK'
+     dayPassiveGenericAttributesBase:
+         - 0.11
+         - 20.0
+         - 1.0
+     dayRacePassiveAttributesLevel:
+         - 0.0001
+         - 0.04
+         - 0.02
+     dayRaceDataAttribute:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     nightPassivePotionEffects:
+         - 'SLOW_FALLING'
+         - 'LUCK'
+     nightPassivePotionEffectsBase:
+         - 0
+         - 0
+     nightRaceDataPotion:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     nightPassiveGenericAttributes:
+         - 'GENERIC_MOVEMENT_SPEED'
+         - 'GENERIC_MAX_HEALTH'
+         - 'GENERIC_LUCK'
+     nightPassiveGenericAttributesBase:
+         - 0.1
+         - 18.0
+         - 0.0
+     nightRacePassiveAttributesLevel:
+         - 0.0
+         - 0.03
+         - 0.0
+     nightRaceDataAttribute:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     executeCommandUponSwitching:
+         - 'null'
+   Arcanjo:
+     displayName: '&e&lARCANJO'
+     material: 'GOLDEN_SWORD'
+     guiPage: 1
+     isSubRace: true
+     subRaceType: 'Anjo'
+     treeSlot: 22
+     levelRequire: 100
+     slot: 25
+     lvlType: 'RUNNING'
+     maxLevel: 200
+     gainXP: 2
+     xpPerLevel: 45
+     lore:
+         - '&e----- Arcanjo -----'
+         - '&7Guerreiro celestial de alta patente.'
+         - '&7Sua presença impõe respeito e afasta o mal.'
+         - ' '
+         - '&5----- Efeitos Passivos -----'
+         - '&aQueda Suave, Sorte II, Regeneração I & Força I'
+         - '&aVida máxima: 28 HP & +4 Armadura'
+         - '&bEvolui para Serafim no Nível 200'
+     dayPassivePotionEffects:
+         - 'SLOW_FALLING'
+         - 'LUCK'
+         - 'REGENERATION'
+         - 'INCREASE_DAMAGE'
+     dayPassivePotionEffectsBase:
+         - 0
+         - 1
+         - 0
+         - 0
+     dayRaceDataPotion:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     dayPassiveGenericAttributes:
+         - 'GENERIC_MOVEMENT_SPEED'
+         - 'GENERIC_MAX_HEALTH'
+         - 'GENERIC_ARMOR'
+         - 'GENERIC_LUCK'
+     dayPassiveGenericAttributesBase:
+         - 0.115
+         - 28.0
+         - 4.0
+         - 2.0
+     dayRacePassiveAttributesLevel:
+         - 0.0001
+         - 0.05
+         - 0.02
+         - 0.02
+     dayRaceDataAttribute:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     nightPassivePotionEffects:
+         - 'SLOW_FALLING'
+         - 'LUCK'
+     nightPassivePotionEffectsBase:
+         - 0
+         - 0
+     nightRaceDataPotion:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     nightPassiveGenericAttributes:
+         - 'GENERIC_MOVEMENT_SPEED'
+         - 'GENERIC_MAX_HEALTH'
+         - 'GENERIC_ARMOR'
+     nightPassiveGenericAttributesBase:
+         - 0.105
+         - 22.0
+         - 2.0
+     nightRacePassiveAttributesLevel:
+         - 0.0
+         - 0.04
+         - 0.01
+     nightRaceDataAttribute:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     executeCommandUponSwitching:
+         - 'null'
+   Serafim:
+     displayName: '&6&l&k|||&r &e&lSERAFIM&6&l&k |||'
+     material: 'NETHER_STAR'
+     guiPage: 1
+     isSubRace: true
+     subRaceType: 'Anjo'
+     treeSlot: 40
+     levelRequire: 200
+     slot: 25
+     lvlType: 'RUNNING'
+     maxLevel: 300
+     gainXP: 2
+     xpPerLevel: 55
+     lore:
+         - '&6----- Serafim -----'
+         - '&eO mais alto grau da hierarquia celestial.'
+         - '&eUm anjo de fogo sagrado e poder absoluto.'
+         - ' '
+         - '&5----- Poderes Supremos -----'
+         - '&aResistência ao Fogo, Regeneração II, Força II & Queda Suave'
+         - '&aVida máxima: 40 HP & +8 Armadura'
+         - '&cForma Final Alcançada!'
+     dayPassivePotionEffects:
+         - 'SLOW_FALLING'
+         - 'FIRE_RESISTANCE'
+         - 'REGENERATION'
+         - 'INCREASE_DAMAGE'
+     dayPassivePotionEffectsBase:
+         - 0
+         - 0
+         - 1
+         - 1
+     dayRaceDataPotion:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     dayPassiveGenericAttributes:
+         - 'GENERIC_MOVEMENT_SPEED'
+         - 'GENERIC_MAX_HEALTH'
+         - 'GENERIC_ARMOR'
+         - 'GENERIC_KNOCKBACK_RESISTANCE'
+     dayPassiveGenericAttributesBase:
+         - 0.12
+         - 40.0
+         - 8.0
+         - 0.3
+     dayRacePassiveAttributesLevel:
+         - 0.0001
+         - 0.06
+         - 0.03
+         - 0.0
+     dayRaceDataAttribute:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     nightPassivePotionEffects:
+         - 'SLOW_FALLING'
+         - 'FIRE_RESISTANCE'
+     nightPassivePotionEffectsBase:
+         - 0
+         - 0
+     nightRaceDataPotion:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     nightPassiveGenericAttributes:
+         - 'GENERIC_MOVEMENT_SPEED'
+         - 'GENERIC_MAX_HEALTH'
+         - 'GENERIC_ARMOR'
+     nightPassiveGenericAttributesBase:
+         - 0.11
+         - 30.0
+         - 4.0
+     nightRacePassiveAttributesLevel:
+         - 0.0
+         - 0.04
+         - 0.02
+     nightRaceDataAttribute:
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+         - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+     executeCommandUponSwitching:
+         - 'null'
+   
+   HumanoPossuido:
+      displayName: '&5&lHumano Possuído'
+      material: 'WITHER_SKELETON_SKULL'
+      guiPage: 1
+      isSubRace: false
+      subRaceType: ''
+      treeSlot: 22
+      levelRequire: 30
+      slot: 25
+      lvlType: 'HUNTING'
+      maxLevel: 100
+      gainXP: 2
+      xpPerLevel: 45
+      lore:
+          - '&5----- Humano Possuído -----'
+          - '&7Um humano cujo corpo abriga'
+          - '&7uma entidade sobrenatural.'
+          - ' '
+          - '&e----- Durante o Dia -----'
+          - '&c18 Vida Max | +1 Dano | +0.5 Armadura'
+          - '&cFraqueza I'
+          - ' '
+          - '&5----- Durante a Noite -----'
+          - '&a24 Vida Max | +3.5 Dano | +2 Armadura'
+          - '&aForça I | Visão Noturna'
+          - ' '
+          - '&d----- Progressão -----'
+          - '&7+0.06 Vida por nível'
+          - '&7+0.025 Dano por nível'
+          - '&7+0.02 Armadura por nível'
+      dayPassivePotionEffects:
+          - 'WEAKNESS'
+      dayPassivePotionEffectsBase:
+          - 0
+      dayRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      dayPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_ARMOR'
+      dayPassiveGenericAttributesBase:
+          - 0.095
+          - 18.0
+          - 1.0
+          - 0.5
+      dayRacePassiveAttributesLevel:
+          - 0.0
+          - 0.06
+          - 0.025
+          - 0.02
+      dayRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassivePotionEffects:
+          - 'INCREASE_DAMAGE'
+          - 'NIGHT_VISION'
+      nightPassivePotionEffectsBase:
+          - 0
+          - 0
+      nightRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_ARMOR'
+      nightPassiveGenericAttributesBase:
+          - 0.11
+          - 24.0
+          - 3.5
+          - 2.0
+      nightRacePassiveAttributesLevel:
+          - 0.0002
+          - 0.06
+          - 0.025
+          - 0.02
+      nightRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      executeCommandUponSwitching:
+          - 'null'
+   VampiroIniciado:
+      displayName: '&4&lVAMPIRO'
+      material: 'REDSTONE'
+      guiPage: 1
+      isSubRace: false
+      subRaceType: ''
+      treeSlot: 4
+      levelRequire: 0
+      slot: 28
+      lvlType: 'RUNNING'
+      maxLevel: 100
+      gainXP: 2
+      xpPerLevel: 35
+      lore:
+          - '&4----- &cVampiro &4-----'
+          - '&7Recém-transformado pela maldição do sangue.'
+          - '&7Sofre sob o sol, mas desperta seus instintos à noite.'
+          - ' '
+          - '&e----- Dia (Fraquezas) -----'
+          - '&cFraqueza I | -2 Corações (16 HP)'
+          - '&5----- Noite (Poderes) -----'
+          - '&aVisão Noturna | Velocidade I | +1.5 Dano'
+          - ' '
+          - '&b----- Evolução -----'
+          - '&fPróxima evolução: &cLorde Vampiro &7(Nível 100)'
+      dayPassivePotionEffects:
+          - 'WEAKNESS'
+      dayPassivePotionEffectsBase:
+          - 0
+      dayRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      dayPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+      dayPassiveGenericAttributesBase:
+          - 0.095
+          - 16.0
+      dayRacePassiveAttributesLevel:
+          - 0.0
+          - 0.04
+      dayRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassivePotionEffects:
+          - 'NIGHT_VISION'
+          - 'SPEED'
+      nightPassivePotionEffectsBase:
+          - 0
+          - 0
+      nightRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ATTACK_DAMAGE'
+      nightPassiveGenericAttributesBase:
+          - 0.115
+          - 22.0
+          - 1.5
+      nightRacePassiveAttributesLevel:
+          - 0.0001
+          - 0.05
+          - 0.02
+      nightRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      executeCommandUponSwitching:
+          - 'null'
+   LordeVampiro:
+      displayName: '&4&lLORDE VAMPIRO'
+      material: 'GHAST_TEAR'
+      guiPage: 1
+      isSubRace: true
+      subRaceType: 'VampiroIniciado'
+      treeSlot: 22
+      levelRequire: 100
+      slot: 14
+      lvlType: 'HUNTING'
+      maxLevel: 200
+      gainXP: 2
+      xpPerLevel: 45
+      lore:
+          - '&4----- &cLorde Vampiro &4-----'
+          - '&7Um nobre das trevas que domina sua sede'
+          - '&7e comanda as sombras com maestria.'
+          - ' '
+          - '&e----- Dia (Fraquezas) -----'
+          - '&c-1 Coração (18 HP) | Sem regeneração extra'
+          - '&5----- Noite (Poderes) -----'
+          - '&aVisão Noturna, Velocidade II, Força I & Salto I'
+          - '&a28 HP | +3.0 Dano | +4 Armadura'
+          - ' '
+          - '&b----- Evolução -----'
+          - '&fPróxima evolução: &4&lNOSFERATU PRIMORDIAL &7(Nível 200)'
+      dayPassivePotionEffects: []
+      dayPassivePotionEffectsBase: []
+      dayRaceDataPotion: []
+      dayPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ARMOR'
+      dayPassiveGenericAttributesBase:
+          - 0.10
+          - 18.0
+          - 2.0
+      dayRacePassiveAttributesLevel:
+          - 0.0
+          - 0.04
+          - 0.01
+      dayRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassivePotionEffects:
+          - 'NIGHT_VISION'
+          - 'SPEED'
+          - 'INCREASE_DAMAGE'
+          - 'JUMP'
+      nightPassivePotionEffectsBase:
+          - 0
+          - 1
+          - 0
+          - 0
+      nightRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_ARMOR'
+      nightPassiveGenericAttributesBase:
+          - 0.125
+          - 28.0
+          - 3.0
+          - 4.0
+      nightRacePassiveAttributesLevel:
+          - 0.0001
+          - 0.06
+          - 0.03
+          - 0.02
+      nightRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      executeCommandUponSwitching:
+          - 'null'
+   NosferatuPrimordial:
+      displayName: '&4&l&k|||&r &c&lVAMPIRO PRIMORDIAL&4&l&k |||'
+      material: 'WITHER_ROSE'
+      guiPage: 1
+      isSubRace: true
+      subRaceType: 'VampiroIniciado'
+      treeSlot: 40
+      levelRequire: 200
+      slot: 14
+      lvlType: 'HUNTING'
+      maxLevel: 300
+      gainXP: 2
+      xpPerLevel: 55
+      lore:
+          - '&4----- &cNosferatu Primordial &4-----'
+          - '&7O progenitor original da linhagem vampírica.'
+          - '&7Imune às fraquezas mortais e soberano da noite.'
+          - ' '
+          - '&e----- Dia -----'
+          - '&724 HP | +2 Armadura | Resistência ao Fogo'
+          - '&5----- Noite (Poder Supremo) -----'
+          - '&aVisão Noturna, Velocidade III, Força II, Salto II & Regen I'
+          - '&a40 HP | +5.5 Dano | +8 Armadura | Ataque Rápido'
+          - ' '
+          - '&cForma Final Alcançada!'
+      dayPassivePotionEffects:
+          - 'FIRE_RESISTANCE'
+      dayPassivePotionEffectsBase:
+          - 0
+      dayRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      dayPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ARMOR'
+      dayPassiveGenericAttributesBase:
+          - 0.11
+          - 24.0
+          - 2.0
+      dayRacePassiveAttributesLevel:
+          - 0.0001
+          - 0.05
+          - 0.02
+      dayRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassivePotionEffects:
+          - 'NIGHT_VISION'
+          - 'SPEED'
+          - 'INCREASE_DAMAGE'
+          - 'JUMP'
+          - 'REGENERATION'
+      nightPassivePotionEffectsBase:
+          - 0
+          - 2
+          - 1
+          - 1
+          - 0
+      nightRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_ATTACK_SPEED'
+      nightPassiveGenericAttributesBase:
+          - 0.135
+          - 40.0
+          - 5.5
+          - 8.0
+          - 4.8
+      nightRacePassiveAttributesLevel:
+          - 0.0001
+          - 0.07
+          - 0.04
+          - 0.03
+          - 0.0
+      nightRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      executeCommandUponSwitching:
+          - 'null'
+   AnaoPossuido:
+      displayName: '&5&lAnão Possuído'
+      material: 'WITHER_SKELETON_SKULL'
+      guiPage: 1
+      isSubRace: false
+      subRaceType: ''
+      treeSlot: 4
+      levelRequire: 0
+      slot: 29
+      lvlType: 'RUNNING'
+      maxLevel: 100
+      gainXP: 2
+      xpPerLevel: 45
+      lore:
+          - '&5----- Anão Possuído -----'
+          - '&7Um anão das profundezas corrompido'
+          - '&7por uma entidade sobrenatural das cavernas.'
+          - ' '
+          - '&e----- Durante o Dia -----'
+          - '&aPressa I (Mineração) | 20 Vida Max | +6 Armadura'
+          - '&c-4% Velocidade | Fraqueza I'
+          - ' '
+          - '&5----- Durante a Noite / Cavernas Profundas -----'
+          - '&aPressa II | Visão Noturna | 26 Vida Max | +8 Armadura'
+          - '&a+2.5 Dano | Força I | Resistência a Repulsão (0.4)'
+          - ' '
+          - '&d----- Progressão por Nível (Andando) -----'
+          - '&7+0.06 Vida Max por nível'
+          - '&7+0.02 Dano por nível'
+          - '&7+0.03 Armadura por nível'
+      dayPassivePotionEffects:
+          - 'FAST_DIGGING'
+          - 'WEAKNESS'
+      dayPassivePotionEffectsBase:
+          - 0
+          - 0
+      dayRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      dayPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_ATTACK_DAMAGE'
+      dayPassiveGenericAttributesBase:
+          - 0.096
+          - 20.0
+          - 6.0
+          - 1.0
+      dayRacePassiveAttributesLevel:
+          - 0.0
+          - 0.06
+          - 0.03
+          - 0.02
+      dayRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassivePotionEffects:
+          - 'FAST_DIGGING'
+          - 'NIGHT_VISION'
+          - 'INCREASE_DAMAGE'
+      nightPassivePotionEffectsBase:
+          - 1
+          - 0
+          - 0
+      nightRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y < 60 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_KNOCKBACK_RESISTANCE'
+          - 'GENERIC_ATTACK_DAMAGE'
+      nightPassiveGenericAttributesBase:
+          - 0.092
+          - 26.0
+          - 8.0
+          - 0.4
+          - 2.5
+      nightRacePassiveAttributesLevel:
+          - 0.0
+          - 0.06
+          - 0.03
+          - 0.0
+          - 0.02
+      nightRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y < 60 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      executeCommandUponSwitching:
+          - 'null'
+   GuardiaoSombrio:
+      displayName: '&5&l&k||&r &5&lGUARDIÃO SOMBRIO&5&l&k ||'
+      material: 'ANCIENT_DEBRIS'
+      guiPage: 1
+      isSubRace: true
+      subRaceType: 'AnaoPossuido'
+      treeSlot: 22
+      levelRequire: 100
+      slot: 34
+      lvlType: 'RUNNING'
+      maxLevel: 200
+      gainXP: 2
+      xpPerLevel: 50
+      lore:
+          - '&5----- Guardião Sombrio -----'
+          - '&7Um anão cuja possessão evoluiu para uma simbiose'
+          - '&7perfeita com a entidade das cavernas profundas.'
+          - ' '
+          - '&e----- Durante o Dia -----'
+          - '&aPressa II | 24 Vida Max | +8 Armadura | +2 Dano'
+          - ' '
+          - '&5----- Durante a Noite / Cavernas Profundas -----'
+          - '&aPressa III | Visão Noturna | Força II | Regeneração I'
+          - '&a32 HP | +12 Armadura | +4.5 Dano | 0.6 Res. Repulsão'
+          - ' '
+          - '&d----- Progressão por Nível -----'
+          - '&7+0.07 Vida Max por nível'
+          - '&7+0.03 Dano por nível'
+          - '&7+0.03 Armadura por nível'
+      dayPassivePotionEffects:
+          - 'FAST_DIGGING'
+      dayPassivePotionEffectsBase:
+          - 1
+      dayRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      dayPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_ATTACK_DAMAGE'
+      dayPassiveGenericAttributesBase:
+          - 0.096
+          - 24.0
+          - 8.0
+          - 2.0
+      dayRacePassiveAttributesLevel:
+          - 0.0
+          - 0.07
+          - 0.03
+          - 0.03
+      dayRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassivePotionEffects:
+          - 'FAST_DIGGING'
+          - 'NIGHT_VISION'
+          - 'INCREASE_DAMAGE'
+          - 'REGENERATION'
+      nightPassivePotionEffectsBase:
+          - 2
+          - 0
+          - 1
+          - 0
+      nightRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y < 60 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_KNOCKBACK_RESISTANCE'
+          - 'GENERIC_ATTACK_DAMAGE'
+      nightPassiveGenericAttributesBase:
+          - 0.094
+          - 32.0
+          - 12.0
+          - 0.6
+          - 4.5
+      nightRacePassiveAttributesLevel:
+          - 0.0
+          - 0.07
+          - 0.03
+          - 0.0
+          - 0.03
+      nightRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y < 60 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      executeCommandUponSwitching:
+          - 'null'
+   TitaAbissalPossuido:
+      displayName: '&4&l&k|||&r &5&lTITÃ ABISSAL POSSUÍDO&4&l&k |||'
+      material: 'NETHER_STAR'
+      guiPage: 1
+      isSubRace: true
+      subRaceType: 'AnaoPossuido'
+      treeSlot: 40
+      levelRequire: 200
+      slot: 35
+      lvlType: 'RUNNING'
+      maxLevel: 300
+      gainXP: 2
+      xpPerLevel: 60
+      lore:
+          - '&4----- Titã Abissal Possuído -----'
+          - '&cO ápice sombrio da fusão entre o anão e o abismo.'
+          - '&cUma força imparável que consome a luz das cavernas.'
+          - ' '
+          - '&5----- Poderes Supremos -----'
+          - '&aPressa IV | Visão Noturna | Força II | Regeneração II'
+          - '&aVida máxima: 48 HP | +18 Armadura | +6.5 Dano'
+          - '&a0.8 Resistência a Repulsão | Resistência ao Fogo'
+          - ' '
+          - '&cForma Final Alcançada!'
+      dayPassivePotionEffects:
+          - 'FAST_DIGGING'
+          - 'NIGHT_VISION'
+          - 'FIRE_RESISTANCE'
+      dayPassivePotionEffectsBase:
+          - 3
+          - 0
+          - 0
+      dayRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y < 60 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      dayPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_KNOCKBACK_RESISTANCE'
+          - 'GENERIC_ATTACK_DAMAGE'
+      dayPassiveGenericAttributesBase:
+          - 0.098
+          - 40.0
+          - 15.0
+          - 0.7
+          - 4.0
+      dayRacePassiveAttributesLevel:
+          - 0.0
+          - 0.08
+          - 0.04
+          - 0.0
+          - 0.03
+      dayRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y < 60 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassivePotionEffects:
+          - 'FAST_DIGGING'
+          - 'NIGHT_VISION'
+          - 'INCREASE_DAMAGE'
+          - 'REGENERATION'
+          - 'FIRE_RESISTANCE'
+      nightPassivePotionEffectsBase:
+          - 3
+          - 0
+          - 1
+          - 1
+          - 0
+      nightRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y < 60 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_KNOCKBACK_RESISTANCE'
+          - 'GENERIC_ATTACK_DAMAGE'
+      nightPassiveGenericAttributesBase:
+          - 0.10
+          - 48.0
+          - 18.0
+          - 0.8
+          - 6.5
+      nightRacePassiveAttributesLevel:
+          - 0.0
+          - 0.08
+          - 0.04
+          - 0.0
+          - 0.03
+      nightRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y < 60 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      executeCommandUponSwitching:
+          - 'null'
+   Mimico:
+      displayName: '&8&lMÍMICO'
+      material: 'IRON_BLOCK'
+      guiPage: 1
+      isSubRace: false
+      subRaceType: ''
+      treeSlot: 4
+      levelRequire: 0
+      slot: 27
+      lvlType: 'HUNTING'
+      maxLevel: 100
+      gainXP: 2
+      xpPerLevel: 40
+      lore:
+          - '&8----- Mímico de Ferro -----'
+          - '&7Uma abominação mecânica forjada em ferro puro,'
+          - '&7que se disfarça de tesouro para devorar aventureiros.'
+          - ' '
+          - '&5----- Efeitos Passivos (Dia) -----'
+          - '&aResistência II | Velocidade III | Salto III | 32 Vida Max'
+          - '&a+12 Armadura | +4.0 Dano | 50% Res. a Repulsão'
+          - ' '
+          - '&5----- Efeitos Passivos (Noite) -----'
+          - '&aResistência II | Velocidade III | Salto III | Força III'
+          - '&aAbsorção III | 40 Vida Max | +16 Armadura | +6.5 Dano'
+          - ' '
+          - '&d----- Progressão por Nível -----'
+          - '&7+0.08 Vida Max por nível'
+          - '&7+0.04 Dano por nível'
+          - '&7+0.05 Armadura por nível'
+      dayPassivePotionEffects:
+          - 'DAMAGE_RESISTANCE'
+          - 'SPEED'
+          - 'JUMP'
+      dayPassivePotionEffectsBase:
+          - 1
+          - 2
+          - 2
+      dayRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      dayPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_KNOCKBACK_RESISTANCE'
+      dayPassiveGenericAttributesBase:
+          - 0.105
+          - 32.0
+          - 4.0
+          - 12.0
+          - 0.5
+      dayRacePassiveAttributesLevel:
+          - 0.0001
+          - 0.08
+          - 0.04
+          - 0.05
+          - 0.0
+      dayRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassivePotionEffects:
+          - 'DAMAGE_RESISTANCE'
+          - 'SPEED'
+          - 'JUMP'
+          - 'INCREASE_DAMAGE'
+          - 'ABSORPTION'
+      nightPassivePotionEffectsBase:
+          - 1
+          - 2
+          - 2
+          - 2
+          - 2
+      nightRaceDataPotion:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      nightPassiveGenericAttributes:
+          - 'GENERIC_MOVEMENT_SPEED'
+          - 'GENERIC_MAX_HEALTH'
+          - 'GENERIC_ATTACK_DAMAGE'
+          - 'GENERIC_ARMOR'
+          - 'GENERIC_KNOCKBACK_RESISTANCE'
+      nightPassiveGenericAttributesBase:
+          - 0.115
+          - 40.0
+          - 6.5
+          - 16.0
+          - 0.7
+      nightRacePassiveAttributesLevel:
+          - 0.0001
+          - 0.08
+          - 0.04
+          - 0.05
+          - 0.0
+      nightRaceDataAttribute:
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+          - 'ALL Y > -1000 -1 ALL ALL ALL ALL'
+      executeCommandUponSwitching:
+          - 'null'
+
+leveling: # this is only for the type 'RUNNING'
+   
+   # this is the distance number
+   distance: 10
+   
+   # every X amount of ticks, 20 ticks = 1 second, calculate distance
+   time: 600
+
+# Messages
+# To change the cooldown time manually for a player, the time is in the data.yml file
+cooldownMessage: '&4You still have a cooldown! {time} minutes remaining until you may choose another race!'
+currentBiome: '&aStanding in biome &2{biome}'
+noPerm: '&4No Permission'
+invalidRace: '&4Invalid Race'
+listRaces: '&aKnown races are &2{races}'
+chosenRace: '&aYou have chosen the race &2{race}'
+reload: '&aReloaded mythical races'
+switchUserRace: '&aSpecified players race is now {race}'
+invalidPlayer: '&aInvalid player'
+invalidArgs: '&4Invalid arguments, type /races help'
+levelup: '&aYou leveled up! Your new level is {level}'
+notRequiredLevel: '&4Your level is not high enough to select this race!'
+setPlayersLevel: '&aSet players race level to {lvl}'
+notInt: '&aMust be an integer'
+update: '&aThere is an update for MythicalRaces! Remember to read the changelog before updating! Get the plugin from the spigot site!'
+profile:
+   - '&a - - - &2{name}s user profile&a - - -'
+   - '&aRace: {race}'
+   - '&aLevel: {level}'
+   - '&aXP: {xp}/{xp-max}'
+help:
+   - '&a - - - &2Mythical Races Help Menu&a - - -'
+   - '&a/races choose [race] - choose specific race'
+   - '&a/races list - display base races'
+   - '&a/races info [race] - display info about race'
+   - '&a/races gui - display list of races'
+   - '&a/races tree - display race evolution tree'
+   - '&a/races profile - display your race profile'
+   - '&a/races profile [player] view someone elses races profile'
+   - '&a/races lvlset [player] [integer]'
+   - '&a/races set [race] [player] - forcibly set a players race'
+   - '&a/races biome - for config purposes'
+
